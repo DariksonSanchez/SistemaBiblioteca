@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Salida Irregular</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">📚 Biblioteca Nacional</div>
+    <div class="nav-links">
+        <a href="index.html">Catálogo</a>
+        <a href="prestamo.html">Préstamo</a>
+        <a href="autoservicio.html">Autoservicio</a>
+        <a href="salida.html" class="active">Salida Irregular</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1>⚠️ Salida Irregular</h1>
+        <p class="subtitle">Registrar salida no autorizada de un libro</p>
+    </div>
+
+    <div class="card alerta-card">
+        <h2>Registrar Salida Irregular</h2>
+        <p class="alerta-texto">Este módulo registra cuando un libro con estado "En Sala" sale de la biblioteca sin autorización.</p>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Código del Libro</label>
+                <input type="text" id="codigoSalida" placeholder="Ej: LIB-001"/>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-danger" onclick="registrarSalida()">⚠️ Registrar Salida Irregular</button>
+        </div>
+        <div id="resultadoSalida" class="resultado"></div>
+    </div>
+
+    <!-- Libros con salida irregular -->
+    <div class="card">
+        <h2>Libros con Salida Irregular</h2>
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Código</th>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Tramo</th>
+            </tr>
+            </thead>
+            <tbody id="tablaIrregulares">
+            <tr><td colspan="4" class="text-center">Cargando...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script src="salida.js"></script>
+</body>
+</html>

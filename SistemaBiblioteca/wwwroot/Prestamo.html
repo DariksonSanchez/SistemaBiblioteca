@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Préstamo de Libros</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">📚 Biblioteca Nacional</div>
+    <div class="nav-links">
+        <a href="index.html">Catálogo</a>
+        <a href="prestamo.html" class="active">Préstamo</a>
+        <a href="autoservicio.html">Autoservicio</a>
+        <a href="salida.html">Salida Irregular</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1>Préstamo de Libros</h1>
+        <p class="subtitle">El encargado puede cambiar el estado de un libro a "Prestado"</p>
+    </div>
+
+    <div class="card">
+        <h2>Registrar Préstamo</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Código del Libro</label>
+                <input type="text" id="codigoPrestamo" placeholder="Ej: LIB-001"/>
+            </div>
+            <div class="form-group">
+                <label>Fecha de Préstamo</label>
+                <input type="datetime-local" id="fechaPrestamo"/>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" onclick="prestarLibro()">Registrar Préstamo</button>
+        </div>
+        <div id="resultadoPrestamo" class="resultado"></div>
+    </div>
+
+    <!-- Info del libro buscado -->
+    <div class="card" id="infoLibro" style="display:none;">
+        <h2>Información del Libro</h2>
+        <div id="detalleLibro"></div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script src="prestamo.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Autoservicio</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">📚 Biblioteca Nacional</div>
+    <div class="nav-links">
+        <a href="index.html">Catálogo</a>
+        <a href="prestamo.html">Préstamo</a>
+        <a href="autoservicio.html" class="active">Autoservicio</a>
+        <a href="salida.html">Salida Irregular</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1>Autoservicio</h1>
+        <p class="subtitle">El estudiante puede realizar préstamo, renovación y devolución</p>
+    </div>
+
+    <!-- Buscar libro -->
+    <div class="card">
+        <h2>Ingresa el código del libro</h2>
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Código del Libro</label>
+                <input type="text" id="codigoAutoservicio" placeholder="Ej: LIB-001"/>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-secondary" onclick="buscarLibroAutoservicio()">Buscar</button>
+        </div>
+    </div>
+
+    <!-- Info del libro y acciones -->
+    <div class="card" id="panelAcciones" style="display:none;">
+        <h2>Libro encontrado</h2>
+        <div id="infoLibroAutoservicio" class="libro-info"></div>
+
+        <div class="acciones-grid" id="accionesDisponibles"></div>
+
+        <!-- Formulario renovar (oculto por defecto) -->
+        <div id="formRenovar" style="display:none;" class="form-grid mt-20">
+            <div class="form-group">
+                <label>Nueva Fecha de Devolución</label>
+                <input type="datetime-local" id="fechaDevolucion"/>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="confirmarRenovacion()">Confirmar Renovación</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('formRenovar').style.display='none'">Cancelar</button>
+            </div>
+        </div>
+
+        <div id="resultadoAutoservicio" class="resultado"></div>
+    </div>
+</div>
+
+<script src="api.js"></script>
+<script src="autoservicio.js"></script>
+</body>
+</html>
